@@ -45,15 +45,16 @@ The code in this file was copied from the plasio project and is used without any
 This file has one class, ParticleSystem, that performs the rendering. Key methods are described here.
 
 ### push()
-This method 
+This method takes as input a "decoder" object from the laslaz.js that provides the point coordinates. The push() method instantiates and populates a vtkPolydata, including a point data array set to the Z coordinates. The polydata is pushed onto an array for use in the render() method.
 
+### render()
+The render() method finished the rendering pipeline, creating mappers and actors for each of the polydata there were created by the push() method. The current logic is fragile in a number of ways, most notably, because it presumes that no points are loaded after the data are first rendered.
 
-* Support for multiple input files
-* Classes
-* API
-* Theory of operation
 
 # 4\. Recommendations Going Forward
-
-* Start with single LAS file now, but know that multiple file input will be needed, and it will be incremental.
-* Segregate LASFile from particle system. Expect to need .bpf support in the future
+* Generalize to support other file formats (.bfp)
+* Autoscaling not important
+* Not clear why the data are offset to zero
+* Other scalar data
+* Incremental point input load and release
+* Independent scaling in z
